@@ -1607,7 +1607,7 @@ SECTIONS.inicio = () => {
       <ul>
         <li><span class="sp-badge wip">EN CURSO</span> ${stratPct}% del curso Profe Curioso visto</li>
         <li>Única <b>eliminatoria</b> (mín 60/100). Prioridad #1.</li>
-        <li>Temario intacto: tu banco de 797+ preguntas aplica al 100%.</li>
+        <li>Temario intacto: tu banco de 812+ preguntas aplica al 100%.</li>
       </ul>
     </div>
     <div class="strat-pillar p-antec">
@@ -1722,7 +1722,7 @@ SECTIONS.herramientas = () => `
   <div class="tool-card" onclick="go('quien')"><div class="ico">👔</div><h4>Quién Hace Qué</h4><p>Matriz de roles institucionales vs funciones. La confusión #1 del examen.</p></div>
   <div class="tool-card" onclick="go('descarte')"><div class="ico">✂️</div><h4>Simulador de Descarte</h4><p>Entrena eliminando opciones incorrectas antes de elegir.</p></div>
   <div class="tool-card" onclick="go('timeline')"><div class="ico">📅</div><h4>Línea de Tiempo</h4><p>Evolución cronológica de toda la normatividad educativa.</p></div>
-  <a class="tool-card" href="../BANCO_PREGUNTAS/simulador_examen.html"><div class="ico">📋</div><h4>Simulador Examen</h4><p>797+ preguntas: razonamiento avanzado, situacionales de matemáticas, didáctica específica. Modo Examen Real con distribución proporcional al concurso.</p></a>
+  <a class="tool-card" href="../BANCO_PREGUNTAS/simulador_examen.html"><div class="ico">📋</div><h4>Simulador Examen</h4><p>812+ preguntas: razonamiento avanzado, situacionales de matemáticas, didáctica específica. Modo Examen Real con distribución proporcional al concurso.</p></a>
   <a class="tool-card" href="FLASHCARDS/flashcards_concurso_docente.html"><div class="ico">🃏</div><h4>Flashcards Imprimibles</h4><p>359 tarjetas para imprimir + modo estudio interactivo.</p></a>
   <a class="tool-card" href="ESTADISTICAS_DATOS/datos_duros_concurso.html"><div class="ico">📊</div><h4>Datos Duros</h4><p>Números, fechas, artículos y porcentajes clave.</p></a>
   <a class="tool-card" href="ESTADISTICAS_DATOS/cheat_sheet.html"><div class="ico">📝</div><h4>Hoja de Referencia</h4><p>Resumen rápido de toda la normatividad, fórmulas y estrategias. Ideal para última hora.</p></a>
@@ -2920,6 +2920,13 @@ SECTIONS.antecedentes = () => {
 <div class="ant-hero">
   <h2>📑 Calculadora de Antecedentes 2026</h2>
   <p>El 30% de tu puntaje final del concurso sale de aquí. Marca lo que tengas o planeas tener antes del cierre de inscripciones (<strong>ene–feb 2027</strong>). Solo cuentan documentos subidos antes de esa fecha.</p>
+  <div style="margin-top:.7rem;padding:.6rem .8rem;background:#fef3c7;border-radius:8px;font-size:.82rem;line-height:1.6;border-left:3px solid #f59e0b;">
+    <strong>📋 Decreto 1814 (nov 2026) — cambios en antecedentes:</strong><br>
+    • <strong>Fecha de corte fija:</strong> todos los títulos y certificados deben causarse <u>antes</u> del cierre de SIMO.<br>
+    • <strong>Formación continua:</strong> solo cuentan cursos de los <u>últimos 5 años</u> (+100h).<br>
+    • <strong>Prioridad a maestrías/doctorados EN educación</strong> sobre los de otras áreas.<br>
+    • <strong>Experiencia territorial diferencial</strong> en zonas rurales, PDET o frontera suma puntos adicionales.
+  </div>
 </div>
 
 ${icfesPanel}
@@ -3192,6 +3199,7 @@ const DEB_BANK_FILES = [
   '../BANCO_PREGUNTAS/banco_preguntas_E001_E050.json',
   '../BANCO_PREGUNTAS/banco_preguntas_N001_N050.json',
   '../BANCO_PREGUNTAS/banco_preguntas_S001_S080.json',
+  '../BANCO_PREGUNTAS/banco_preguntas_S081_S095.json',
   '../BANCO_PREGUNTAS/banco_preguntas_M001_M120.json',
 ];
 let DEB_CACHE = null;
@@ -3215,7 +3223,7 @@ const THEME_LABELS = {
   inclusion:'Inclusión', evaluacion:'Evaluación', curriculo:'Currículo',
   lectura_critica:'Lectura Crítica', razonamiento:'Razonamiento Cuantitativo',
   estrategias:'Estrategias y Psicotécnica', disciplinar:'Matemáticas Disciplinar',
-  situacional:'Situacional',
+  situacional:'Situacional', contextos_diferenciales:'Contextos Rurales/Territoriales',
   estadistica:'Estadística', probabilidad:'Probabilidad', geometria:'Geometría',
   algebra:'Álgebra', aritmetica:'Aritmética', funciones:'Funciones',
   proporcionalidad:'Proporcionalidad',
@@ -3224,7 +3232,7 @@ const THEME_COLORS = {
   pedagogia:'#3b82f6', normatividad:'#ef4444', convivencia:'#f59e0b',
   inclusion:'#8b5cf6', evaluacion:'#06b6d4', curriculo:'#ec4899',
   lectura_critica:'#10b981', razonamiento:'#f97316', estrategias:'#06b6d4',
-  disciplinar:'#22c55e', situacional:'#6366f1',
+  disciplinar:'#22c55e', situacional:'#6366f1', contextos_diferenciales:'#059669',
 };
 SECTIONS.debilidades = () => `
 <div class="deb-hero">
@@ -3590,6 +3598,15 @@ SECTIONS.simo = () => {
 <div class="simo-hero">
   <h2>📋 Checklist de Inscripción SIMO 2027</h2>
   <p style="margin:0;font-size:.86rem;">Documentos y requisitos para la inscripción en SIMO (CNSC). Las inscripciones van de <strong>ene–feb 2027</strong> (dic 2026–ene 2027 PcD). Solo valen documentos subidos antes del cierre — ni un día después.</p>
+</div>
+
+<div class="simo-warn" style="border-color:#ef4444;background:#fef2f2;">
+  <strong>🚨 NUEVO — Decreto 1814 (nov 2026): 3 reglas que cambian todo</strong>
+  <ul style="margin:.5rem 0 0;padding-left:1.2rem;line-height:1.8;font-size:.86rem;">
+    <li><strong>Inscripción única e irreversible:</strong> solo puedes inscribirte a <u>1 solo cargo</u> (número OPEC). Una vez enviado, no hay corrección ni cambio posible.</li>
+    <li><strong>Fecha de corte fija:</strong> todos tus títulos, certificados de experiencia y formación deben estar <u>causados antes del cierre de inscripciones</u>. Nada posterior cuenta, sin excepciones.</li>
+    <li><strong>Verificación de requisitos DESPUÉS de la prueba escrita:</strong> aunque apruebes el examen eliminatorio, si tus documentos no pasan la verificación, quedas excluido del proceso. El checklist de abajo es literalmente eliminatorio.</li>
+  </ul>
 </div>
 
 <div class="simo-warn">
@@ -4748,17 +4765,18 @@ ${output}
 // --- HITOS DEL CONCURSO ---
 const CRONOGRAMA_HITOS = [
   { fecha:'2026-10-28', title:'Publicación oficial Acuerdos CNSC + Anexo Técnico', desc:'Documentos vinculantes del concurso 2026 publicados. Léelos antes de inscribirte.', action:{label:'Ver banner CNSC', target:'inicio'} },
+  { fecha:'2026-11-26', title:'🆕 Decreto 1814 — nuevas reglas del concurso', desc:'Modifica las reglas del concurso docente: inscripción única e irreversible (1 solo cargo OPEC), verificación de requisitos DESPUÉS de la prueba escrita, formación continua solo últimos 5 años. Lee bien antes de inscribirte.', action:{label:'Checklist SIMO', target:'simo'} },
   { fecha:'2026-11-30', title:'Reunir documentos clave', desc:'Cédula, votación, diploma, acta, certificados laborales con formato CNSC. 2-4 semanas de anticipación.', action:{label:'Checklist SIMO', target:'simo'} },
-  { fecha:'2026-12-15', title:'Certificación B2 si aplica', desc:'Presentar APTIS at Home (72h resultados). Si quieres los 5 pts, hazlo ya.', action:{label:'Mi Ruta B2', target:'b2'} },
-  { fecha:'2026-12-20', title:'Inscripciones abiertas Personas con Discapacidad (PcD)', desc:'Si aplica. Sin pago PIN, modalidad separada.', action:null },
-  { fecha:'2027-01-15', title:'Inscripciones generales abren en SIMO', desc:'Entra desde los primeros días (sistema colapsa al final). Elige ETC y cargo con cuidado — NO se puede cambiar.', action:{label:'Checklist SIMO', target:'simo'} },
-  { fecha:'2027-02-28', title:'Cierre de inscripciones SIMO', desc:'ÚLTIMO DÍA. Después de esta fecha, nada vale. Solo cuentan documentos subidos antes del cierre.', action:{label:'Checklist SIMO', target:'simo'} },
-  { fecha:'2027-05-15', title:'Verificación de Requisitos Mínimos (VRM)', desc:'La CNSC valida tus documentos. Si pasas, continúas al proceso.', action:null },
-  { fecha:'2027-07-15', title:'Citación a prueba escrita', desc:'Te avisan fecha, hora y lugar.', action:null },
-  { fecha:'2027-09-15', title:'Prueba Escrita (ELIMINATORIA)', desc:'Fecha estimada 2S 2027 (ajustable). Mínimo 60/100.', action:{label:'Mis Debilidades', target:'debilidades'} },
-  { fecha:'2027-10-15', title:'Resultados prueba escrita + Antecedentes', desc:'Si pasas la eliminatoria, continúa valoración de antecedentes.', action:null },
-  { fecha:'2027-11-15', title:'Entrevista', desc:'10% del consolidado. Panel de 2-3 evaluadores.', action:{label:'Mi Historia', target:'historia'} },
-  { fecha:'2027-12-15', title:'Lista de Elegibles + Audiencia de Escogencia de Plaza', desc:'Si quedaste, eliges plaza según el orden del puntaje consolidado.', action:null },
+  { fecha:'2026-12-15', title:'Certificación B2 si aplica', desc:'Presentar examen de inglés (72h resultados). Si quieres los 5 pts, hazlo antes del cierre de inscripciones.', action:{label:'Mi Ruta B2', target:'b2'} },
+  { fecha:'2026-12-20', title:'Inscripciones abiertas Personas con Discapacidad (PcD)', desc:'Si aplica. Sin pago PIN, modalidad separada. Cierre 15 ene 2027.', action:null },
+  { fecha:'2027-01-15', title:'Inscripciones generales abren en SIMO', desc:'Entra desde los primeros días (sistema colapsa al final). Elige ETC y cargo con cuidado — 🚨 NO se puede cambiar (Decreto 1814: inscripción única e irreversible).', action:{label:'Checklist SIMO', target:'simo'} },
+  { fecha:'2027-02-28', title:'Cierre de inscripciones SIMO', desc:'🚨 ÚLTIMO DÍA. Fecha de corte para TODOS los documentos. Título o certificado posterior = 0 puntos, sin excepciones.', action:{label:'Checklist SIMO', target:'simo'} },
+  { fecha:'2027-07-15', title:'Citación a prueba escrita', desc:'Te avisan fecha, hora y lugar. No hay reprogramación individual.', action:null },
+  { fecha:'2027-09-15', title:'Prueba Escrita (ELIMINATORIA)', desc:'Fecha estimada 2S 2027. Mínimo 60/100. 5 componentes: lectura crítica, razonamiento cuantitativo, competencias blandas, disciplinar+pedagógico, y contextos rurales/territoriales/diferenciales (nuevo Decreto 1814).', action:{label:'Mis Debilidades', target:'debilidades'} },
+  { fecha:'2027-10-01', title:'🆕 Verificación de Requisitos (Decreto 1814)', desc:'La CNSC valida tus documentos DESPUÉS de la prueba escrita. Si apruebas el examen pero falla un documento, quedas excluido. El checklist SIMO debe estar impecable.', action:{label:'Checklist SIMO', target:'simo'} },
+  { fecha:'2027-10-20', title:'Valoración de Antecedentes (30%)', desc:'Si pasas la eliminatoria y la verificación, continúa con la valoración de antecedentes.', action:{label:'Calculadora Antecedentes', target:'antecedentes'} },
+  { fecha:'2027-11-15', title:'Entrevista (10%)', desc:'Panel de 2-3 evaluadores. Evalúa competencias comportamentales. Rúbrica inmodificable una vez iniciada.', action:{label:'Mi Historia', target:'historia'} },
+  { fecha:'2027-12-15', title:'Lista de Elegibles + Audiencia de Escogencia de Plaza', desc:'Si quedaste, eliges plaza según el orden del puntaje consolidado. Lleva certificado de votación en físico (criterio de desempate).', action:null },
 ];
 SECTIONS.hitos = () => {
   const todayISO = _today();
@@ -4797,10 +4815,13 @@ SECTIONS.hitos = () => {
 </div>
 
 <div class="card">
-  <h3>⚠️ Fechas que NO se pueden mover</h3>
+  <h3>⚠️ Fechas y reglas que NO se pueden mover — Decreto 1814</h3>
   <ul style="font-size:.86rem;line-height:1.7;">
-    <li><strong>Cierre de inscripciones SIMO</strong> — después de esa fecha, cualquier título o certificado posterior <strong>NO VALE</strong>. Grado posterior = cero puntos.</li>
-    <li><strong>Prueba escrita</strong> — fecha única, no hay reprogramación individual.</li>
+    <li><strong>Inscripción única e irreversible</strong> — 1 solo cargo OPEC. Sin cambios posibles después de enviar.</li>
+    <li><strong>Cierre de inscripciones SIMO</strong> — después de esa fecha, cualquier título o certificado posterior <strong>NO VALE</strong>. Grado posterior = cero puntos. Formación continua: solo últimos 5 años.</li>
+    <li><strong>Prueba escrita</strong> — fecha única, no hay reprogramación individual. Tardanza = restricción a los primeros 30 minutos.</li>
+    <li><strong>Verificación de requisitos</strong> — ocurre DESPUÉS de la prueba. Si apruebas el examen pero falla un documento, quedas fuera. No hay segunda oportunidad.</li>
+    <li><strong>Rúbrica de entrevista</strong> — inmodificable una vez iniciada la aplicación.</li>
     <li><strong>Audiencia de escogencia de plaza</strong> — si no asistes, pierdes derecho a plaza.</li>
     <li><strong>Certificado de votación</strong> → <strong>LLÉVALO EN FÍSICO</strong> el día de la audiencia (criterio #4 de desempate).</li>
   </ul>
@@ -4844,6 +4865,7 @@ SECTIONS.timeline = () => `
     <div class="tl-item"><div class="year">2017</div><div class="desc"><strong>Mallas de Aprendizaje</strong> — Microestructura curricular por grado.</div></div>
     <div class="tl-item"><div class="year">2022</div><div class="desc"><strong>Resolución 3842</strong> — Manual de Funciones vigente. Define quién puede concursar en cada área.</div></div>
     <div class="tl-item"><div class="year">2023</div><div class="desc"><strong>Resolución 18278</strong> — Reincorporó abogados para Ciencias Sociales.</div></div>
+    <div class="tl-item" style="border-left-color:#f59e0b;"><div class="year" style="background:#f59e0b;">2026</div><div class="desc"><strong>Decreto 1814</strong> — Modifica el concurso docente: inscripción única e irreversible (1 cargo OPEC), verificación de requisitos DESPUÉS de la prueba, formación válida solo últimos 5 años, nuevo componente de contextos rurales/territoriales en la prueba escrita.</div></div>
   </div>
 </div>
 `;
